@@ -385,3 +385,4 @@ h3 { font-size: 1rem; letter-spacing: .12em; }
 .lt-promo-img { aspect-ratio: 4 / 3; overflow: hidden; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
 .lt-promo-img img { width: 100%; height: 100%; object-fit: cover; }
 .lt-promo p { margin: 0 0 26px; font-size: 1.05rem; max-width: 46ch; }
+@media (min-width: 720px) { .trust { grid-template-columns: 1fr; } }
