@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AREAS, BUSINESS, SERVICES, WORK } from "./config";
+import { AREAS, BUSINESS, FAQ, REVIEWS, REVIEWS_URL, SERVICES, WORK } from "./config";
 import Icon from "./Icon";
 import Photo from "./Photo";
 import QuoteForm from "./QuoteForm";
@@ -28,6 +28,19 @@ export default function App() {
   // Arriving from another page with a #section in the link: scroll once the page has rendered
   useEffect(() => {
     if (window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView();
+  }, []);
+
+  // FAQ structured data for Google (generated from the same list shown on the page)
+  useEffect(() => {
+    const el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    });
+    document.head.appendChild(el);
+    return () => { el.remove(); };
   }, []);
 
   // Scroll reveals: add "in" to anything marked data-reveal once it scrolls into view
@@ -145,6 +158,23 @@ export default function App() {
           </div>
         </section>
 
+        {REVIEWS.length > 0 && (
+          <section id="reviews" className="band">
+            <div className="wrap">
+              <h2 data-reveal>What customers say</h2>
+              <div className="reviews">
+                {REVIEWS.map((r, i) => (
+                  <figure key={r.name + i} className="review" data-reveal style={{ "--i": i % 3 } as React.CSSProperties}>
+                    <blockquote>“{r.quote}”</blockquote>
+                    <figcaption>{r.name}{r.source ? ` · ${r.source}` : ""}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              {REVIEWS_URL && <p data-reveal><a className="btn" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">See all reviews</a></p>}
+            </div>
+          </section>
+        )}
+
         <section id="lighting" className="lt-promo">
           <div className="wrap lt-promo-in">
             <div data-reveal="wipe" className="lt-promo-img"><Photo name="work-9" alt="Living room with recessed downlights" /></div>
@@ -161,6 +191,20 @@ export default function App() {
             <h2 data-reveal>Solar &amp; battery calculator</h2>
             <p data-reveal style={{ "--i": 1 } as React.CSSProperties}>Get a rough idea of the solar and battery size that suits your home, using your electricity bill.</p>
             <div data-reveal style={{ "--i": 2 } as React.CSSProperties}><SolarCalc /></div>
+          </div>
+        </section>
+
+        <section id="faq" className="band">
+          <div className="wrap">
+            <h2 data-reveal>Common questions</h2>
+            <div className="faq">
+              {FAQ.map((f, i) => (
+                <details key={f.q} data-reveal style={{ "--i": i % 3 } as React.CSSProperties}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

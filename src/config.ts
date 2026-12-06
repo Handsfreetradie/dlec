@@ -49,3 +49,19 @@ export const AREAS = [
   "Narooma", "Dalmeny", "Kianga", "Central Tilba", "Tilba Tilba", "Bermagui",
   "Tathra", "Merimbula", "Moruya", "Mogo", "Batemans Bay", "Bodalla",
 ];
+
+// Real customer reviews only. The Reviews section stays hidden until this has entries.
+// Add: { quote: "…", name: "First name, Suburb", source: "Google" } (only with the customer's OK).
+export const REVIEWS: { quote: string; name: string; source?: string }[] = [];
+// Link to leave/see Google reviews (from Google Business Profile). Shown with the reviews when set.
+export const REVIEWS_URL = "";
+
+export const FAQ = [
+  { q: "Are you licensed?", a: `Yes. We hold NSW electrical licence ${BUSINESS.licence} and Solar Accreditation Australia accreditation ${BUSINESS.saa}.` },
+  { q: "Where do you work?", a: "Narooma and the surrounding South Coast area. See the servicing area list above, and if you're not sure we cover you, just ask." },
+  { q: "When can you come out?", a: `We work ${BUSINESS.hours}. Send a quote request or give us a call and we'll let you know the earliest we can fit you in.` },
+  { q: "Is the quote really free?", a: "Yes. Tell us about the job through the form or by phone and we'll talk it through with you. For bigger jobs we'll arrange a time to look at it on site." },
+  { q: "How big a solar system do I need?", a: "It depends on how much power you use, your roof and your goals. Try the solar and battery calculator above for a rough idea, then we confirm the details on site." },
+  { q: "Do you install home EV chargers?", a: "Yes. We install home chargers with the right circuit and protection for your switchboard." },
+  { q: "My power keeps tripping. What should I do?", a: "Tripping can point to a fault, so don't keep resetting it. Give us a call and we'll find the cause. If you smell burning or see scorch marks, switch off at the main switch and call us or emergency services." },
+];
