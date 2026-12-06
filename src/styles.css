@@ -386,3 +386,21 @@ h3 { font-size: 1rem; letter-spacing: .12em; }
 .lt-promo-img img { width: 100%; height: 100%; object-fit: cover; }
 .lt-promo p { margin: 0 0 26px; font-size: 1.05rem; max-width: 46ch; }
 @media (min-width: 720px) { .trust { grid-template-columns: 1fr; } }
+
+/* Solar calculator */
+#solar { padding: clamp(56px, 9vw, 100px) 0; }
+#solar .wrap > p { max-width: 60ch; margin: 14px 0 28px; }
+.solar { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
+.solar .seg { display: flex; border: 1px solid var(--line); }
+.solar .seg button { flex: 1; padding: 12px 8px; background: transparent; color: var(--cream); border: 0; font: 600 .72rem/1 "Montserrat", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.solar .seg button.on { background: var(--cream); color: var(--cream-ink); }
+.solar .form label.chk { display: flex; align-items: center; gap: 10px; }
+.solar .form label.chk input { width: auto; }
+.solar-out { border: 1px solid var(--line); padding: 28px; display: grid; gap: 14px; }
+.solar-hint { margin: 0; opacity: .8; }
+.solar-out .big { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 600; letter-spacing: .04em; }
+.solar-out .big span { font-size: .8rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.solar-out .fine { margin: 0; font-size: .82rem; opacity: .75; line-height: 1.5; }
+.solar-out .btn { justify-self: start; }
+.solar-out .form-done { padding: 18px; margin: 0; }
+@media (max-width: 800px) { .solar { grid-template-columns: 1fr; } }

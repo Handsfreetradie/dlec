@@ -3,6 +3,7 @@ import { AREAS, BUSINESS, SERVICES, WORK } from "./config";
 import Icon from "./Icon";
 import Photo from "./Photo";
 import QuoteForm from "./QuoteForm";
+import SolarCalc from "./SolarCalc";
 
 const tel = (p: string) => `tel:${p.replace(/[^\d+]/g, "")}`;
 
@@ -67,6 +68,7 @@ export default function App() {
             <a href="#services">Services</a>
             <a href="#work">Projects</a>
             <a href="/lighting">Lighting</a>
+            <a href="#solar">Solar</a>
             <a href="#area">Service area</a>
             <a href="#quote">Contact</a>
             <a href="#quote" className="btn btn-sm">Free quote</a>
@@ -151,6 +153,14 @@ export default function App() {
               <p>Try our lighting demo: switch a real room between warm and cool white, dim it, and compare a cheap downlight with a quality low-glare one.</p>
               <a href="/lighting" className="btn">Try the lighting demo</a>
             </div>
+          </div>
+        </section>
+
+        <section id="solar" className="dark">
+          <div className="wrap">
+            <h2 data-reveal>Solar &amp; battery calculator</h2>
+            <p data-reveal style={{ "--i": 1 } as React.CSSProperties}>Get a rough idea of the solar and battery size that suits your home, using your electricity bill.</p>
+            <div data-reveal style={{ "--i": 2 } as React.CSSProperties}><SolarCalc /></div>
           </div>
         </section>
 
