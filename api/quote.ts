@@ -47,6 +47,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!name || !phone || !email || !suburb || !service || !message)
     return res.status(400).json({ error: "Please fill in all fields." });
+  // "suburb" holds the full property address (kept under the old name so TradeFlow's enquiry column and inbox stay the same)
+  if (suburb.length < 6 || !/\d/.test(suburb) || !/[a-z]/i.test(suburb))
+    return res.status(400).json({ error: "Please enter the full property address, including the street number." });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: "That email doesn't look right." });
   if (!/^[\d\s+()-]{6,30}$/.test(phone)) return res.status(400).json({ error: "That phone number doesn't look right." });
 
@@ -91,7 +94,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const sendEmail = async () => {
     if (!emailConfigured) return false;
     const html = `<h2>New DLEC quote request</h2>
-<p><b>Name:</b> ${esc(name)}<br><b>Phone:</b> ${esc(phone)}<br><b>Email:</b> ${esc(email)}<br><b>Suburb:</b> ${esc(suburb)}<br><b>Service:</b> ${esc(service)}</p>
+<p><b>Name:</b> ${esc(name)}<br><b>Phone:</b> ${esc(phone)}<br><b>Email:</b> ${esc(email)}<br><b>Address:</b> ${esc(suburb)}<br><b>Service:</b> ${esc(service)}</p>
 <p>${esc(message).replace(/\n/g, "<br>")}</p>`;
     try {
       const r = await fetch("https://api.resend.com/emails", {

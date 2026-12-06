@@ -115,7 +115,7 @@ export default function SolarCalc() {
                 <label>Name<input name="name" required maxLength={100} autoComplete="name" /></label>
                 <label>Phone<input name="phone" type="tel" required maxLength={30} autoComplete="tel" /></label>
                 <label>Email<input name="email" type="email" required maxLength={200} autoComplete="email" /></label>
-                <label>Suburb / town<input name="suburb" required maxLength={100} autoComplete="address-level2" /></label>
+                <label>Property address<input name="suburb" required maxLength={100} autoComplete="street-address" placeholder="Street number, street, suburb" /></label>
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
                 {leadErr && <p className="form-error" role="alert">{leadErr}</p>}
                 <button className="btn" disabled={lead === "sending"}>{lead === "sending" ? "Sending…" : "Send my details"}</button>

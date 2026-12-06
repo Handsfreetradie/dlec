@@ -58,8 +58,8 @@ export default function QuoteForm() {
           <input name="email" type="email" required maxLength={200} autoComplete="email" />
         </label>
         <label>
-          Suburb / town
-          <input name="suburb" required maxLength={100} autoComplete="address-level2" />
+          Property address
+          <input name="suburb" required maxLength={100} autoComplete="street-address" placeholder="Street number, street, suburb" />
         </label>
       </div>
       <label>
