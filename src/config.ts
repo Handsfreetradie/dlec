@@ -65,3 +65,25 @@ export const FAQ = [
   { q: "Do you install home EV chargers?", a: "Yes. We install home chargers with the right circuit and protection for your switchboard." },
   { q: "My power keeps tripping. What should I do?", a: "Tripping can point to a fault, so don't keep resetting it. Give us a call and we'll find the cause. If you smell burning or see scorch marks, switch off at the main switch and call us or emergency services." },
 ];
+
+// Town landing pages (/electrician-<slug>). Keep each intro different and only say things that are true.
+export const TOWNS = [
+  {
+    slug: "narooma",
+    name: "Narooma",
+    meta: "Licensed electrician in Narooma NSW. Home and business electrical, switchboards, lighting, EV chargers, solar and battery. Local, accredited. Free quote.",
+    intro: [
+      "Narooma is home for us. DLEC is based here, so a call-out in Narooma, Narooma Flats or Whale Beach means a short drive, not a long trip from another town.",
+      "From a single power point or a faulty switch to a full switchboard upgrade, new lighting, an EV charger or a solar and battery system, we do the work properly and leave the place tidy.",
+    ],
+  },
+  {
+    slug: "dalmeny",
+    name: "Dalmeny",
+    meta: "Licensed electrician in Dalmeny NSW. Electrical repairs, switchboards, lighting, EV chargers, solar and battery storage. Narooma based. Free quote.",
+    intro: [
+      "Dalmeny is a short drive north of our Narooma base, so we're regularly working in Dalmeny and nearby Kianga.",
+      "Whether it's a renovation, a tripping circuit, a switchboard that needs upgrading, a home EV charger or solar and battery for your place, we can look after it. Tell us what you need and we'll be in touch.",
+    ],
+  },
+];

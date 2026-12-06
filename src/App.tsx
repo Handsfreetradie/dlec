@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AREAS, BUSINESS, FAQ, REVIEWS, REVIEWS_URL, SERVICES, WORK } from "./config";
+import { AREAS, BUSINESS, FAQ, REVIEWS, REVIEWS_URL, SERVICES, TOWNS, WORK } from "./config";
 import Icon from "./Icon";
 import Photo from "./Photo";
 import QuoteForm from "./QuoteForm";
@@ -212,7 +212,7 @@ export default function App() {
           <div className="wrap">
             <h2 data-reveal>Servicing area</h2>
             <ul className="towns">
-              {AREAS.map((a, i) => <li key={a} data-reveal style={{ "--i": i % 4 } as React.CSSProperties}>{a}</li>)}
+              {AREAS.map((a, i) => <li key={a} data-reveal style={{ "--i": i % 4 } as React.CSSProperties}>{TOWNS.find((t) => t.name === a) ? <a href={`/electrician-${TOWNS.find((t) => t.name === a)!.slug}`}>{a}</a> : a}</li>)}
             </ul>
             <p className="note">Not on the list? Ask anyway.</p>
           </div>

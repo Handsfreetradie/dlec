@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/lighting", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/lighting", "destination": "/index.html" },
+    { "source": "/electrician-:town", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
