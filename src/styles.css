@@ -427,3 +427,21 @@ h3 { font-size: 1rem; letter-spacing: .12em; }
 .town-svcs h3 { margin-bottom: 8px; font-size: .95rem; }
 .town-svcs p { margin: 0; line-height: 1.55; opacity: .85; }
 .town-p a { text-decoration: underline; }
+
+/* Mobile polish */
+/* Hide the floating call button while typing in a form, so it never covers fields or the submit button */
+body:has(input:focus, select:focus, textarea:focus) .fab { display: none; }
+@media (max-width: 700px) {
+  /* room under the last content so the floating call button never hides it */
+  .footer { padding-bottom: 96px; }
+  .form .btn, .solar-out .btn { margin-bottom: 12px; }
+  /* bigger tap targets */
+  .towns a { display: inline-block; padding: 10px 0; }
+  .foot-ig { padding: 10px 0; }
+  .faq summary { padding-top: 20px; padding-bottom: 20px; }
+  .solar .seg button { padding: 15px 8px; }
+}
+
+/* Buttons on the cream sections need to be dark so they show up */
+.band .btn { background: var(--char); color: var(--cream); }
+.band .btn:hover { background: #000; }
