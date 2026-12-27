@@ -517,3 +517,9 @@ body::before {
 
 /* Phone: stop the two slider labels overlapping */
 @media (max-width: 600px) { .gc-tag { max-width: calc(50% - 28px); font-size: .56rem; letter-spacing: .06em; line-height: 1.35; } }
+
+/* Headings: wide with clipped corners, to echo the DLEC lettering. Everything else stays Montserrat, like the tagline. */
+h1, h2, h3, .svc h3, .solar-out .big { font-family: "Tomorrow", "Montserrat", sans-serif; font-weight: 500; }
+h1, h2 { letter-spacing: .12em; }
+h3, .svc h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: .1em; }
+.trust h3 { font-size: .85rem; }
