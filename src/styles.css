@@ -528,3 +528,6 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) { .js body::before, .js body::after { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { :root { --glass: #2e2e2e; --field: #232323; } .nav::before { background: #2e2e2e; } }
+
+/* Phone: stop the two slider labels overlapping */
+@media (max-width: 600px) { .gc-tag { max-width: calc(50% - 28px); font-size: .56rem; letter-spacing: .06em; line-height: 1.35; } }
