@@ -523,3 +523,8 @@ h1, h2, h3, .svc h3, .solar-out .big { font-family: "Tomorrow", "Montserrat", sa
 h1, h2 { letter-spacing: .12em; }
 h3, .svc h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: .1em; }
 .trust h3 { font-size: .85rem; }
+
+/* Hero: large phone number, tap to call */
+.hero-phone { font: 600 clamp(2.3rem, 6vw, 4.2rem)/1.1 "Tomorrow", "Montserrat", sans-serif; letter-spacing: .05em; white-space: nowrap; text-decoration: none; color: var(--cream); text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 6px 28px rgba(0,0,0,.6); transition: color .2s; animation: glideUp 1.2s 3.05s cubic-bezier(.2,.7,.2,1) both; }
+.hero-phone:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .hero-phone { animation: none; } }

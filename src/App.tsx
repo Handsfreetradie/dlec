@@ -104,6 +104,7 @@ export default function App() {
               </div>
             </div>
             <p className="eyebrow-box">Narooma · NSW Far South Coast</p>
+            {phone && <a href={tel(phone)} className="hero-phone" aria-label={`Call DLEC on ${phone}`}>{phone}</a>}
             <a href="#quote" className="btn hero-btn">Free quote</a>
           </div>
         </section>
