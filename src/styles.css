@@ -524,11 +524,11 @@ h1, h2 { letter-spacing: .12em; }
 h3, .svc h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: .1em; }
 .trust h3 { font-size: .85rem; }
 
-/* Hero: large click-to-call button */
-.hero-phone { display: inline-flex; align-items: center; gap: clamp(14px, 2vw, 24px); padding: clamp(12px, 1.4vw, 18px) clamp(20px, 2.6vw, 36px); background: var(--cream); color: var(--cream-ink); font: 600 clamp(1.75rem, 5vw, 3.6rem)/1 "Tomorrow", "Montserrat", sans-serif; letter-spacing: .04em; white-space: nowrap; text-align: left; text-decoration: none; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); transition: background .2s, transform .2s; animation: glideUp 1.2s 3.05s cubic-bezier(.2,.7,.2,1) both; }
+/* Hero: large click-to-call number, no box */
+.hero-phone { display: inline-flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); padding: 6px 4px; color: var(--cream); font: 600 clamp(2rem, 5.6vw, 4rem)/1 "Tomorrow", "Montserrat", sans-serif; letter-spacing: .04em; white-space: nowrap; text-align: left; text-decoration: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)) drop-shadow(0 4px 18px rgba(0,0,0,.5)); transition: color .2s, transform .2s; animation: glideUp 1.2s 3.05s cubic-bezier(.2,.7,.2,1) both; }
 .hero-phone svg { flex: none; width: 1em; height: 1em; }
 .hero-phone small { display: block; margin-bottom: 7px; font: 600 .8rem/1 "Montserrat", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-.hero-phone:hover { background: #fff; }
+.hero-phone:hover { color: #fff; }
 .hero-phone:active { transform: scale(.98); }
-.hero-phone:focus-visible { outline: 3px solid var(--cream-ink); outline-offset: -7px; }
+.hero-phone:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) { .hero-phone { animation: none; } }
